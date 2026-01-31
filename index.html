@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Your Name - Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+  <canvas id="sparkCanvas"></canvas>
+
+  <button class="theme-toggle glass-btn" id="globalThemeToggle" aria-label="Toggle theme">
+    <span class="theme-icon sun">☀️</span>
+    <span class="theme-icon moon">🌙</span>
+  </button>
+
+  <!-- Code Overlay for Circular Gallery -->
+  <div id="codeOverlay" class="code-overlay">
+    <div class="code-overlay-content">
+      <button class="code-close-btn glass-btn-round" id="closeCodeOverlay">✕</button>
+      
+      <div class="gallery-preview-container" id="galleryPreview">
+        <p class="gallery-instruction">Drag to scroll • Scroll wheel to navigate</p>
+        
+        <div class="circular-gallery" id="circularGalleryContainer"></div>
+        
+        <p class="gallery-title">Project Gallery</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 1: THEATER STAGE -->
+  <section id="intro" class="scene active">
+    <div class="theater-stage">
+      
+      <div class="pill-nav-container">
+        <nav class="pill-nav" aria-label="Primary">
+          <a class="pill-logo" href="#" aria-label="Home">
+            <span class="logo-text">YO!</span>
+          </a>
+          
+          <div class="pill-nav-items desktop-only">
+            <ul class="pill-list" role="menubar">
+              <li role="none">
+                <a role="menuitem" href="#" class="pill" data-action="resume">
+                  <span class="hover-circle" aria-hidden="true"></span>
+                  <span class="label-stack">
+                    <span class="pill-label">Resume</span>
+                    <span class="pill-label-hover" aria-hidden="true">Resume</span>
+                  </span>
+                </a>
+              </li>
+              <li role="none">
+                <a role="menuitem" href="#" class="pill" data-action="contact">
+                  <span class="hover-circle" aria-hidden="true"></span>
+                  <span class="label-stack">
+                    <span class="pill-label">Contact</span>
+                    <span class="pill-label-hover" aria-hidden="true">Contact</span>
+                  </span>
+                </a>
+              </li>
+              <li role="none">
+                <a role="menuitem" href="#" class="pill" data-action="reviews">
+                  <span class="hover-circle" aria-hidden="true"></span>
+                  <span class="label-stack">
+                    <span class="pill-label">Reviews</span>
+                    <span class="pill-label-hover" aria-hidden="true">Reviews</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <button class="mobile-menu-button mobile-only" aria-label="Toggle menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </nav>
+        
+        <div class="mobile-menu-popover mobile-only">
+          <ul class="mobile-menu-list">
+            <li><a href="#" class="mobile-menu-link" data-action="resume">Resume</a></li>
+            <li><a href="#" class="mobile-menu-link" data-action="contact">Contact</a></li>
+            <li><a href="#" class="mobile-menu-link" data-action="reviews">Reviews</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="stage-background"></div>
+      
+      <div class="curtain-container">
+        <div class="curtain" id="mainCurtain"></div>
+      </div>
+      
+      <div class="spotlight"></div>
+      <div class="spotlight-beam"></div>
+      <div class="spotlight-particles"></div>
+      
+      <div class="character">
+        <div class="rabbit-container">
+          <img src="./rabbit/rabbit1.png" alt="Character" class="rabbit-svg" id="rabbitSvg">
+        </div>
+      </div>
+
+      <div class="intro-text">
+        <h1>Your Name</h1>
+        <p class="tagline">Creative Developer & Designer</p>
+      </div>
+    </div>
+    
+    <button class="enter-btn glass-btn" id="enterBtn">ENTER</button>
+  </section>
+
+  <!-- SCENE 2: CINEMA - INTERACTIVE MENU -->
+  <section id="loading" class="scene">
+    <div class="cinema-hall">
+      
+      <div class="cinema-screen" id="loadingScreen">
+        <div class="screen-glow"></div>
+        <div class="screen-edge-glow"></div>
+        <div class="screen-content">
+          
+          <div class="gridMotion-container" id="menuGrid">
+            <div class="row">
+              <div class="row__item"><div class="row__item-inner" data-target="projects">PROJECTS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="about">ABOUT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="contact">CONTACT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="skills">SKILLS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="projects">PROJECTS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="about">ABOUT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="contact">CONTACT</div></div>
+            </div>
+            <div class="row">
+              <div class="row__item"><div class="row__item-inner" data-target="skills">SKILLS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="projects">PROJECTS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="about">ABOUT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="contact">CONTACT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="skills">SKILLS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="projects">PROJECTS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="about">ABOUT</div></div>
+            </div>
+            <div class="row">
+              <div class="row__item"><div class="row__item-inner" data-target="about">ABOUT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="contact">CONTACT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="skills">SKILLS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="projects">PROJECTS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="about">ABOUT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="contact">CONTACT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="skills">SKILLS</div></div>
+            </div>
+            <div class="row">
+              <div class="row__item"><div class="row__item-inner" data-target="contact">CONTACT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="skills">SKILLS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="projects">PROJECTS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="about">ABOUT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="contact">CONTACT</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="skills">SKILLS</div></div>
+              <div class="row__item"><div class="row__item-inner" data-target="projects">PROJECTS</div></div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      
+      <div class="theater-seats">
+        <div class="seat-row row-back">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+        <div class="seat-row row-front">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- SCENE 3: ABOUT -->
+  <section id="about" class="scene">
+    <div class="cinema-hall">
+      <div class="cinema-screen">
+        <div class="screen-glow"></div>
+        <div class="screen-edge-glow"></div>
+        <div class="screen-content">
+          <div class="about-content">
+            <h2 class="film-title">ABOUT ME</h2>
+            
+            <div class="about-description">
+              <p class="about-text">
+                I'm a passionate creative developer and designer who loves building 
+                beautiful, interactive experiences. With expertise in frontend development,
+                UI/UX design, and performance optimization, I bring ideas to life through
+                clean code and creative design.
+              </p>
+            </div>
+
+            <div class="btn-group">
+              <button class="back glass-btn">BACK</button>
+              <button class="next glass-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="theater-seats">
+        <div class="seat-row row-back">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+        <div class="seat-row row-front">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: PROJECTS -->
+  <section id="projects" class="scene">
+    <div class="cinema-hall">
+      <div class="cinema-screen">
+        <div class="screen-glow"></div>
+        <div class="screen-edge-glow"></div>
+        <div class="screen-content">
+          <div class="projects-content">
+            <h2 class="film-title">FEATURED WORK</h2>
+
+            <div class="folder-grid">
+              <!-- Folder 1: E-Commerce (3 papers) -->
+              <div class="folder-wrapper">
+                <div class="folder" data-color="#0F5132">
+                  <div class="folder__back">
+                    <div class="paper">
+                      <span class="paper-text">MongoDB</span>
+                    </div>
+                    <div class="paper">
+                      <span class="paper-text">Node.js</span>
+                    </div>
+                    <div class="paper">
+                      <span class="paper-header">Made with:</span>
+                      <span class="paper-text">React</span>
+                    </div>
+                    <div class="folder__front"></div>
+                    <div class="folder__front right"></div>
+                  </div>
+                </div>
+                <p class="folder-label">E-Commerce Platform</p>
+              </div>
+
+              <!-- Folder 2: Motion Portfolio (1 clickable paper) -->
+              <div class="folder-wrapper">
+                <div class="folder single-paper" data-color="#0F5132" id="domeFolder">
+                  <div class="folder__back">
+                    <div class="paper"></div>
+                    <div class="paper"></div>
+                    <div class="paper clickable-paper" id="domeGalleryPaper">
+                      <span class="paper-header">Click to view:</span>
+                      <span class="paper-text">Gallery</span>
+                      <span class="paper-click-hint">View Projects</span>
+                    </div>
+                    <div class="folder__front"></div>
+                    <div class="folder__front right"></div>
+                  </div>
+                </div>
+                <p class="folder-label">Motion Portfolio</p>
+              </div>
+
+              <!-- Folder 3: AI Chat (3 papers) -->
+              <div class="folder-wrapper">
+                <div class="folder" data-color="#0F5132">
+                  <div class="folder__back">
+                    <div class="paper">
+                      <span class="paper-text">OpenAI</span>
+                    </div>
+                    <div class="paper">
+                      <span class="paper-text">Socket.io</span>
+                    </div>
+                    <div class="paper">
+                      <span class="paper-header">Made with:</span>
+                      <span class="paper-text">Vue.js</span>
+                    </div>
+                    <div class="folder__front"></div>
+                    <div class="folder__front right"></div>
+                  </div>
+                </div>
+                <p class="folder-label">AI Chat Interface</p>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button class="back glass-btn">BACK</button>
+              <button class="next glass-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="theater-seats">
+        <div class="seat-row row-back">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+        <div class="seat-row row-front">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: SKILLS -->
+  <section id="skills" class="scene">
+    <div class="cinema-hall">
+      <div class="cinema-screen">
+        <div class="screen-glow"></div>
+        <div class="screen-edge-glow"></div>
+        <div class="screen-content">
+          <div class="standard-content">
+            <h2 class="film-title">MY SKILLS</h2>
+
+            <div class="chroma-grid">
+              <div class="pixelated-card fast-pixels" style="--card-border: #22D3EE; --card-gradient: linear-gradient(145deg, #0E7490, #001a1f); --pixel-color: #22D3EE;">
+                <div class="pixelated-card__default">
+                  <div class="card-front">
+                    <div class="card-icon"></div>
+                    <h3>JavaScript</h3>
+                  </div>
+                </div>
+                <div class="pixelated-card__active">
+                  <div class="card-back">
+                    <p>ES6+, TypeScript</p>
+                    <p>Modern JS development</p>
+                  </div>
+                </div>
+                <div class="pixelated-card__pixels"></div>
+              </div>
+              
+              <div class="pixelated-card fast-pixels" style="--card-border: #F472B6; --card-gradient: linear-gradient(195deg, #9D174D, #1a0010); --pixel-color: #F472B6;">
+                <div class="pixelated-card__default">
+                  <div class="card-front">
+                    <div class="card-icon"></div>
+                    <h3>React</h3>
+                  </div>
+                </div>
+                <div class="pixelated-card__active">
+                  <div class="card-back">
+                    <p>Hooks, Redux, Next.js</p>
+                    <p>Component architecture</p>
+                  </div>
+                </div>
+                <div class="pixelated-card__pixels"></div>
+              </div>
+              
+              <div class="pixelated-card fast-pixels" style="--card-border: #4ADE80; --card-gradient: linear-gradient(225deg, #166534, #001a0a); --pixel-color: #4ADE80;">
+                <div class="pixelated-card__default">
+                  <div class="card-front">
+                    <div class="card-icon"></div>
+                    <h3>CSS/SASS</h3>
+                  </div>
+                </div>
+                <div class="pixelated-card__active">
+                  <div class="card-back">
+                    <p>Animations, Grid, Flexbox</p>
+                    <p>Responsive design</p>
+                  </div>
+                </div>
+                <div class="pixelated-card__pixels"></div>
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button class="back glass-btn">BACK</button>
+              <button class="next glass-btn">CONTINUE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="theater-seats">
+        <div class="seat-row row-back">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+        <div class="seat-row row-front">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: CONTACT -->
+  <section id="contact" class="scene">
+    <div class="cinema-hall">
+      
+      <div class="cinema-screen contact-screen">
+        <div class="screen-glow"></div>
+        <div class="screen-edge-glow"></div>
+        <div class="gridscan-wrapper">
+          <div id="gridscanContainer" class="gridscan"></div>
+        </div>
+        
+        <div class="screen-content">
+          <div class="contact-content">
+            <h2 class="film-title large">LET'S CONNECT</h2>
+            <p class="film-dialogue">
+              Ready to bring your ideas to life with clean code and creative design.
+            </p>
+
+            <div class="chroma-grid contact-grid">
+              <a href="mailto:your@email.com" class="pixelated-card pixelated-link fast-pixels" style="--card-border: #22D3EE; --card-gradient: linear-gradient(135deg, #0E7490, #001a1f); --pixel-color: #22D3EE;">
+                <div class="pixelated-card__default">
+                  <div class="card-front">
+                    <div class="card-icon"></div>
+                    <h3>Email</h3>
+                  </div>
+                </div>
+                <div class="pixelated-card__active">
+                  <div class="card-back">
+                    <p>your@email.com</p>
+                    <p>Let's connect!</p>
+                  </div>
+                </div>
+                <div class="pixelated-card__pixels"></div>
+              </a>
+              
+              <a href="https://linkedin.com/in/yourprofile" target="_blank" class="pixelated-card pixelated-link fast-pixels" style="--card-border: #3B82F6; --card-gradient: linear-gradient(165deg, #1E40AF, #000a1a); --pixel-color: #3B82F6;">
+                <div class="pixelated-card__default">
+                  <div class="card-front">
+                    <div class="card-icon"></div>
+                    <h3>LinkedIn</h3>
+                  </div>
+                </div>
+                <div class="pixelated-card__active">
+                  <div class="card-back">
+                    <p>Connect with me</p>
+                    <p>Professional network</p>
+                  </div>
+                </div>
+                <div class="pixelated-card__pixels"></div>
+              </a>
+              
+              <a href="https://github.com/yourusername" target="_blank" class="pixelated-card pixelated-link fast-pixels" style="--card-border: #A855F7; --card-gradient: linear-gradient(195deg, #6B21A8, #0d0014); --pixel-color: #A855F7;">
+                <div class="pixelated-card__default">
+                  <div class="card-front">
+                    <div class="card-icon"></div>
+                    <h3>GitHub</h3>
+                  </div>
+                </div>
+                <div class="pixelated-card__active">
+                  <div class="card-back">
+                    <p>View my code</p>
+                    <p>Open source projects</p>
+                  </div>
+                </div>
+                <div class="pixelated-card__pixels"></div>
+              </a>
+            </div>
+
+            <div class="btn-group">
+              <button class="back glass-btn">BACK</button>
+              <button id="restart" class="glass-btn">RESTART</button>
+              <div class="magnet-wrapper" id="instagramMagnet">
+                <a href="https://instagram.com/yourhandle" target="_blank" class="glass-btn magnet-btn" id="instagramBtn">INSTAGRAM</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="theater-seats">
+        <div class="seat-row row-back">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+        <div class="seat-row row-front">
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+          <div class="cinema-seat"><div class="seat-back"></div><div class="seat-cushion"></div></div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
